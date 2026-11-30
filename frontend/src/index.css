@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #09090b;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection { background: #f59e0b; color: #09090b; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+.gv-bar {
+  width: 4px;
+  height: 10px;
+  border-radius: 2px;
+  background: #52525b;
+  transition: background-color 0.2s;
+}
+.gv-bar-active {
+  background: #fbbf24;
+  animation: gv-wave 0.55s ease-in-out infinite alternate;
+}
+@keyframes gv-wave {
+  from { height: 8px; }
+  to { height: 46px; }
+}
+
+.gv-recording { animation: gv-pulse 1.2s ease-out infinite; }
+@keyframes gv-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  100% { box-shadow: 0 0 0 26px rgba(239, 68, 68, 0); }
+}
+
+.gv-countdown { transform-origin: left; animation: gv-shrink 5s linear forwards; }
+@keyframes gv-shrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+.gv-rise { animation: gv-rise 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@keyframes gv-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.gv-drawer { animation: gv-drawer 0.3s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+@keyframes gv-drawer { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
