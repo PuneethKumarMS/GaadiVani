@@ -1,0 +1,8 @@
+services:
+  gaadivani:
+    build: ./frontend
+    container_name: gaadivani
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_OPTIONAL_WHISPER_API_KEY=${VITE_OPTIONAL_WHISPER_API_KEY:-}
